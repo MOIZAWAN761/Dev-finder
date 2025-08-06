@@ -1,11 +1,14 @@
 import React from "react";
-import { useParams } from "react-router-dom";
-import developers from "../data/dev";
+import { useParams, useLocation } from "react-router-dom";
+
 import { Errorpage } from "./errorpage";
 
 export const DetailPage = () => {
-  const { id } = useParams(); // Destructure from params
-  const user = developers.find((dev) => dev.id === parseInt(id)); // Match ID as number
+ 
+  const location = useLocation();
+
+  const user =
+    location.state 
 
   if (!user) {
     return <Errorpage />;

@@ -41,7 +41,7 @@
 import React, { useState } from "react";
 import developers from "../data/dev";
 
-export const Header = ({ setSearchitem, setSkill, setStack }) => {
+export const Header = ({ setSearchitem, setSkill, setStack ,toggleDarkMode}) => {
   const categories = [...new Set(developers.map((dev) => dev.skill))];
 
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -92,6 +92,14 @@ export const Header = ({ setSearchitem, setSkill, setStack }) => {
           ))}
         </select>
       )}
+      <button className="flex items-center gap-2 text-gray-700 dark:text-gray-200 cursor-pointer hover:text-black dark:hover:text-white transition-colors duration-300" onClick={toggleDarkMode}>
+        <img
+          src="/public/night-mode.png"
+          alt="Dark mode"
+          className="w-6 h-6 object-contain"
+        />
+        Dark mode
+      </button>
     </div>
   );
 };
