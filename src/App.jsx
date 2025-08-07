@@ -4,27 +4,37 @@ import { Outlet } from "react-router-dom";
 function App() {
   const [dark, setDark] = useState(false);
 
-  // Load saved mode from localStorage on first render
+  // Check localStorage on first render
   useEffect(() => {
-    const savedMode = localStorage.getItem("dark");
-    if (savedMode !== null) {
-      setDark(JSON.parse(savedMode)); // Convert "true"/"false" string to boolean
+    const storedTheme = localStorage.getItem("darkMode");
+    if (storedTheme === "true") {
+      setDark(true);
+      document.documentElement.classList.add("dark");
+    } else {
+      setDark(false);
+      document.documentElement.classList.remove("dark");
     }
   }, []);
 
-  // Save mode to localStorage on every change
+  // When dark changes, update HTML and localStorage
   useEffect(() => {
-    localStorage.setItem("dark", JSON.stringify(dark));
+    if (dark) {
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("darkMode", "true"); // Store as string
+    } else {
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("darkMode", "false"); // Store as string
+    }
   }, [dark]);
 
-  // Toggle dark mode
-  const toggleDarkMode = () => setDark(!dark);
+  const toggleDarkMode = () => {
+    setDark((prev) => !prev);
+  };
 
   return (
-    <div className={dark ? "dark" : ""}>
-      <div className="min-h-screen bg-white text-black dark:bg-gray-900 dark:text-white transition-colors duration-300">
-        <Outlet context={{ toggleDarkMode }} />
-      </div>
+    <div className="min-h-screen transition-colors duration-300 bg-gray-100 dark:bg-gray-900">
+      {/* Provide toggle + dark state to child pages */}
+      <Outlet context={{ toggleDarkMode, dark }} />
     </div>
   );
 }
